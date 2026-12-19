@@ -14,12 +14,12 @@ interface Props {
   logoUrl: string | null
 }
 
-const SPIN_MS = 6500
+const SPIN_MS = 7500
 const REEL_LENGTH = 50
 
 /** Tamaño de fuente (en cqi) para que un @usuario largo entre en el ancho. */
 const fontSizeFor = (text: string, max: number) =>
-  `${Math.max(4.5, Math.min(max, 84 / ((text.length + 1) * 0.56)))}cqi`
+  `${Math.max(4.5, Math.min(max, 84 / ((text.length + 1) * 0.6)))}cqi`
 
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -142,7 +142,7 @@ export function StagePanel({ draw, names, raffleName, logoUrl }: Props) {
               <div className="result" role="status">
                 {phase === 'revealed' && (
                   <>
-                    <small>Ganador/a</small>
+                    <small>¡Felicitaciones!</small>
                     <strong style={{ fontSize: fontSizeFor(winner.user, 11) }}>@{winner.user}</strong>
                   </>
                 )}

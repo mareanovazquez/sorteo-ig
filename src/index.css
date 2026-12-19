@@ -1,13 +1,96 @@
+/* Tokens: los mismos de los sitios del cliente (docs/decisiones-de-diseno.md de ese proyecto).
+   Los roles (bg, surface, text, border...) están nombrados por función: el tema oscuro solo
+   remapea esos valores, los componentes no cambian. La escala del acento es igual en los dos temas. */
 :root {
-  --bg: #14110f;
-  --panel: #1f1a17;
-  --line: #3a312b;
-  --text: #f4ece4;
-  --muted: #a39587;
-  --accent: #ff7a3d;
-  font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  color-scheme: light;
+
+  /* Escala del acento */
+  --accent-50: #ecf6f3;
+  --accent-100: #d8eee9;
+  --accent-200: #b2ded6;
+  --accent-300: #8dcec3;
+  --accent-500: #67beb0;
+  --accent-600: #5da69a;
+  --accent-700: #538e85;
+  --accent-800: #456e68;
+  --accent-900: #374f4b;
+
+  /* Roles */
+  --bg: #fefefc;
+  --surface: #f5f5f3;
+  --surface-2: #ececea;
+  --text: #231f20;
+  --text-soft: #444041;
+  --text-muted: #656262;
+  --border-soft: #e4e3e2;
+  --border: #d2d1d0;
+  --border-strong: #a6a5a4;
+  --border-input: #8f8d8d;
+  --link: var(--accent-800);
+  --link-hover: var(--accent-900);
+  --focus: var(--accent-700);
+  --peligro: #a8261d;
+
+  /* Roles propios del sorteo (no están en los sitios del cliente) */
+  --acento-texto: var(--accent-800); /* números y etiquetas en color: el 500 sobre blanco da 2:1 */
+  --boton-bg: var(--accent-500);
+  --boton-bg-hover: var(--accent-600);
+  --boton-texto: #231f20; /* 7,4:1 sobre accent-500, en los dos temas */
+  --backdrop: rgb(35 31 32 / .55);
+
+  /* Tipografía */
+  --font-serif: "Fraunces Variable", "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Espaciado (escala de 4px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  --radius: 4px;
+  --shadow-sm: rgba(0, 0, 0, 0.04) 0px 2px 8px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
+  --shadow-md: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
+  --shadow-lg: rgba(0, 0, 0, 0.1) 0px 16px 48px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
+
+  font-family: var(--font-sans);
   color: var(--text);
   background: var(--bg);
 }
+
+/* Tema oscuro: propuesta propia, derivada del encabezado negro de los sitios del cliente
+   (#231f20 de fondo y #3a3536 de hover). El cliente todavía no definió el suyo. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #231f20;
+  --surface: #2c2829;
+  --surface-2: #3a3536;
+  --text: #fefefc;
+  --text-soft: #d2d1d0;
+  --text-muted: #a6a5a4; /* 6:1 sobre surface */
+  --border-soft: #3a3536;
+  --border: #4a4546;
+  --border-strong: #6b6667;
+  --border-input: #8f8d8d;
+  --link: var(--accent-300);
+  --link-hover: var(--accent-200);
+  --focus: var(--accent-500);
+  --peligro: #ef7a70; /* el #a8261d casi no se lee sobre negro; este da 5,3:1 */
+
+  --acento-texto: var(--accent-300);
+  --backdrop: rgb(0 0 0 / .65);
+
+  --shadow-sm: rgba(0, 0, 0, 0.3) 0px 2px 8px 0px;
+  --shadow-md: rgba(0, 0, 0, 0.35) 0px 6px 24px 0px;
+  --shadow-lg: rgba(0, 0, 0, 0.5) 0px 16px 48px 0px;
+}
+
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); }
+body { margin: 0; background: var(--bg); line-height: 1.5; }

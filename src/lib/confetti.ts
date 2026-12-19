@@ -1,4 +1,5 @@
-const COLORS = ['#ffd166', '#ff5d73', '#7be0ad', '#6ec6ff', '#ffffff', '#c792ff']
+// Escala del acento del cliente más blanco: sobre el fondo oscuro del escenario se ven todos.
+const COLORS = ['#67beb0', '#8dcec3', '#b2ded6', '#d8eee9', '#538e85', '#fefefc']
 
 interface Piece {
   x: number

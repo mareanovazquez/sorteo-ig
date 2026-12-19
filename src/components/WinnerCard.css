@@ -6,9 +6,9 @@
   gap: 16px;
   align-items: center;
   background: var(--bg);
-  border: 1px solid var(--line);
-  border-left: 4px solid var(--accent);
-  border-radius: 10px;
+  border: 1px solid var(--border-soft);
+  border-left: 4px solid var(--accent-500);
+  border-radius: var(--radius);
   padding: 14px;
 }
 .wcard-photo {
@@ -27,14 +27,13 @@
   transition: outline-color .15s;
   cursor: copy;
 }
-.wcard-photo:focus-visible, .wcard-photo:focus, .wcard-photo.dragging { outline-color: var(--accent); }
+.wcard-photo:focus-visible, .wcard-photo:focus, .wcard-photo.dragging { outline-color: var(--focus); }
 .wcard-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .wcard-body { display: grid; gap: 4px; min-width: 0; }
-.wcard-body small { color: var(--muted); text-transform: uppercase; letter-spacing: .08em; font-size: .7rem; }
+.wcard-body small { color: var(--text-muted); text-transform: uppercase; letter-spacing: .08em; font-size: .7rem; }
 .wcard-body strong { font-size: 1.3rem; overflow-wrap: anywhere; }
-.wcard-body a { color: var(--accent); overflow-wrap: anywhere; }
+.wcard-body a { color: var(--link); overflow-wrap: anywhere; }
 .wcard-actions { margin-top: 6px; }
-button.ghost { background: transparent; color: var(--muted); border: 1px solid var(--line); }
 @media (max-width: 480px) {
   .wcard { flex-direction: column; text-align: center; }
 }

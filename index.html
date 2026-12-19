@@ -4,6 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sorteos IG</title>
+    <script>
+      // Aplica el tema antes de pintar, para que no destelle el claro en modo oscuro.
+      // Misma clave y lógica que src/lib/theme.ts.
+      try {
+        var t = localStorage.getItem('sorteo-ig:tema')
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        document.documentElement.dataset.theme = t
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

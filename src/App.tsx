@@ -5,6 +5,7 @@ import { CommentInput } from './components/CommentInput'
 import { Preview } from './components/Preview'
 import { Participants } from './components/Participants'
 import { StagePanel } from './components/StagePanel'
+import { ThemeSwitch } from './components/ThemeSwitch'
 import { Report } from './components/Report'
 import { WinnerCards } from './components/WinnerCards'
 import { Winners } from './components/Winners'
@@ -91,9 +92,12 @@ function App() {
 
   return (
     <main className="app">
-      <header>
-        <h1>Sorteos IG</h1>
-        <p>Todo se procesa en tu navegador. Ningún dato sale de esta compu.</p>
+      <header className="app-head">
+        <div>
+          <h1>Sorteos IG</h1>
+          <p>Todo se procesa en tu navegador. Ningún dato sale de esta compu.</p>
+        </div>
+        <ThemeSwitch />
       </header>
       <Config config={config} onChange={setConfig} />
       <CommentInput text={rawText} onChange={setRawText} />

@@ -1,34 +1,36 @@
 .stage-wrap { display: grid; justify-items: center; gap: 12px; }
 .stage-controls { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
-kbd { background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; font-size: .85em; }
+kbd { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 1px 6px; font-size: .85em; }
 
-/* Escenario 9:16. Todo se mide en cqi (ancho del escenario) para escalar solo. */
+/* Escenario 9:16. Todo se mide en cqi (ancho del escenario) para escalar solo.
+   Siempre oscuro, sea cual sea el tema: es lo que se graba. Usa valores fijos y la escala
+   del acento (que no cambia entre temas), nunca los roles --bg / --text. */
 .stage {
-  --s-bg-1: #1d0b3a;
-  --s-bg-2: #3b1052;
-  --s-hot: #ff5d73;
-  --s-gold: #ffd166;
-  --s-ink: #fff7ea;
+  --s-bg-1: #231f20; /* el negro del encabezado del cliente */
+  --s-bg-2: var(--accent-900);
+  --s-brillo: var(--accent-700);
+  --s-acento: var(--accent-300);
+  --s-ink: #fefefc;
   container-type: size;
   position: relative;
   overflow: hidden;
   height: min(78vh, calc((100vw - 32px) * 16 / 9));
   aspect-ratio: 9 / 16;
-  border-radius: 16px;
+  border-radius: var(--radius);
   color: var(--s-ink);
   background:
-    radial-gradient(120% 60% at 50% 105%, color-mix(in oklab, var(--s-hot) 55%, transparent), transparent 70%),
-    radial-gradient(90% 50% at 50% -10%, color-mix(in oklab, var(--s-gold) 28%, transparent), transparent 70%),
+    radial-gradient(120% 60% at 50% 105%, color-mix(in oklab, var(--s-brillo) 55%, transparent), transparent 70%),
+    radial-gradient(90% 50% at 50% -10%, color-mix(in oklab, var(--s-acento) 22%, transparent), transparent 70%),
     linear-gradient(170deg, var(--s-bg-2), var(--s-bg-1));
   display: grid;
   grid-template-rows: 1fr 1.6fr 1fr;
   justify-items: center;
-  font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  font-family: var(--font-sans);
 }
 
 .stage-head { display: grid; gap: 3cqi; align-content: center; justify-items: center; padding: 6cqi 8cqi 0; text-align: center; }
 .stage-logo { max-width: 38cqi; max-height: 18cqi; object-fit: contain; }
-.stage-head h3 { margin: 0; font-size: 8cqi; font-weight: 800; line-height: 1; letter-spacing: -.02em; text-wrap: balance; }
+.stage-head h3 { margin: 0; font-family: var(--font-serif); font-size: 8cqi; font-weight: 700; line-height: 1; letter-spacing: -.02em; text-wrap: balance; }
 
 .stage-main { position: relative; width: 100%; display: grid; align-items: center; }
 
@@ -54,7 +56,7 @@ kbd { background: var(--bg); border: 1px solid var(--line); border-radius: 4px; 
   position: absolute;
   inset: var(--row) 6cqi auto;
   height: var(--row);
-  border-block: 0.7cqi solid var(--s-gold);
+  border-block: 0.7cqi solid var(--s-acento);
   pointer-events: none;
 }
 .reel-marker::before, .reel-marker::after {
@@ -64,12 +66,12 @@ kbd { background: var(--bg); border: 1px solid var(--line); border-radius: 4px; 
   translate: 0 -50%;
   border: 2.4cqi solid transparent;
 }
-.reel-marker::before { left: -5.5cqi; border-left-color: var(--s-gold); }
-.reel-marker::after { right: -5.5cqi; border-right-color: var(--s-gold); }
+.reel-marker::before { left: -5.5cqi; border-left-color: var(--s-acento); }
+.reel-marker::after { right: -5.5cqi; border-right-color: var(--s-acento); }
 
 .result { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 2cqi; padding: 0 5cqi; }
-.result small { font-size: 4.4cqi; letter-spacing: .3em; text-transform: uppercase; color: var(--s-gold); font-weight: 600; }
-.result strong { color: var(--s-gold); font-weight: 800; letter-spacing: -.03em; line-height: 1; text-shadow: 0 0.8cqi 0 color-mix(in oklab, var(--s-hot) 80%, black); }
+.result small { font-size: 4.4cqi; letter-spacing: .3em; text-transform: uppercase; color: var(--s-acento); font-weight: 600; }
+.result strong { color: var(--s-acento); font-weight: 800; letter-spacing: -.03em; line-height: 1; text-shadow: 0 0.8cqi 0 color-mix(in oklab, var(--s-brillo) 70%, black); }
 
 .stage[data-phase='revealed'] .reel-window { opacity: 0; }
 
