@@ -1,0 +1,13 @@
+:root {
+  --bg: #14110f;
+  --panel: #1f1a17;
+  --line: #3a312b;
+  --text: #f4ece4;
+  --muted: #a39587;
+  --accent: #ff7a3d;
+  font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); }

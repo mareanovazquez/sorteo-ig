@@ -1,0 +1,29 @@
+.app { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; display: grid; gap: 16px; }
+header h1 { margin: 0; font-size: 2rem; }
+header p { margin: 4px 0 0; color: var(--muted); }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; gap: 12px; }
+.panel h2 { margin: 0; font-size: 1.1rem; }
+.field { display: grid; gap: 6px; }
+.field small, .hint, .count { color: var(--muted); }
+.hint { margin: 0; }
+input[type='text'], textarea { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 10px; font: inherit; }
+input[aria-invalid='true'] { border-color: var(--accent); }
+textarea { resize: vertical; }
+button, .file-btn { background: var(--accent); color: #1a0e07; border: 0; border-radius: 8px; padding: 8px 14px; font: inherit; font-weight: 600; cursor: pointer; }
+.row, .logo-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.logo-thumb { width: 48px; height: 48px; object-fit: contain; border-radius: 8px; background: #fff; }
+.warn { margin: 0; color: var(--accent); }
+.preview { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.preview th, .preview td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: pre-wrap; word-break: break-word; }
+.preview th { color: var(--muted); font-weight: 500; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.stats div { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px; display: grid; gap: 2px; text-align: center; }
+.stats strong { font-size: 1.6rem; color: var(--accent); }
+.stats span { color: var(--muted); font-size: .8rem; }
+details summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
+.person { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px; display: grid; gap: 8px; }
+.person small { display: block; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; font-size: .7rem; }
+.handle { font-size: 1.3rem; }
+.btn { background: transparent; color: var(--accent); border: 1px solid var(--accent); border-radius: 8px; padding: 6px 12px; text-decoration: none; font-weight: 600; }
+button:disabled { opacity: .4; cursor: not-allowed; }
+textarea.report { font-family: ui-monospace, Consolas, monospace; font-size: .85rem; line-height: 1.5; white-space: pre-wrap; }

@@ -1,0 +1,23 @@
+dialog.confirm {
+  width: min(92vw, 26rem);
+  padding: 22px;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--accent);
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgb(0 0 0 / .55);
+  font: inherit;
+}
+dialog.confirm h1 { margin: 0 0 8px; font-size: 1.25rem; }
+dialog.confirm p { margin: 0 0 20px; color: var(--muted); line-height: 1.45; }
+dialog.confirm form { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+
+/* Evita que el scroll "se escape" a la página de atrás. */
+dialog:modal { overscroll-behavior: contain; }
+dialog::backdrop {
+  background: rgb(8 5 4 / .7);
+  backdrop-filter: blur(3px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}

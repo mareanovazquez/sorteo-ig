@@ -1,0 +1,102 @@
+.stage-wrap { display: grid; justify-items: center; gap: 12px; }
+.stage-controls { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+kbd { background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; font-size: .85em; }
+
+/* Escenario 9:16. Todo se mide en cqi (ancho del escenario) para escalar solo. */
+.stage {
+  --s-bg-1: #1d0b3a;
+  --s-bg-2: #3b1052;
+  --s-hot: #ff5d73;
+  --s-gold: #ffd166;
+  --s-ink: #fff7ea;
+  container-type: size;
+  position: relative;
+  overflow: hidden;
+  height: min(78vh, calc((100vw - 32px) * 16 / 9));
+  aspect-ratio: 9 / 16;
+  border-radius: 16px;
+  color: var(--s-ink);
+  background:
+    radial-gradient(120% 60% at 50% 105%, color-mix(in oklab, var(--s-hot) 55%, transparent), transparent 70%),
+    radial-gradient(90% 50% at 50% -10%, color-mix(in oklab, var(--s-gold) 28%, transparent), transparent 70%),
+    linear-gradient(170deg, var(--s-bg-2), var(--s-bg-1));
+  display: grid;
+  grid-template-rows: 1fr 1.6fr 1fr;
+  justify-items: center;
+  font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+}
+
+.stage-head { display: grid; gap: 3cqi; align-content: center; justify-items: center; padding: 6cqi 8cqi 0; text-align: center; }
+.stage-logo { max-width: 38cqi; max-height: 18cqi; object-fit: contain; }
+.stage-head h3 { margin: 0; font-size: 8cqi; font-weight: 800; line-height: 1; letter-spacing: -.02em; text-wrap: balance; }
+
+.stage-main { position: relative; width: 100%; display: grid; align-items: center; }
+
+/* Tragamonedas: ventana de 3 filas de 22cqi. */
+.reel-window {
+  --row: 22cqi;
+  position: relative;
+  height: calc(var(--row) * 3);
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, transparent, #000 28%, #000 72%, transparent);
+  transition: opacity .4s;
+}
+.reel-strip { list-style: none; margin: 0; padding: 0; will-change: transform; }
+.reel-strip li {
+  height: var(--row);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+}
+.reel-marker {
+  position: absolute;
+  inset: var(--row) 6cqi auto;
+  height: var(--row);
+  border-block: 0.7cqi solid var(--s-gold);
+  pointer-events: none;
+}
+.reel-marker::before, .reel-marker::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  border: 2.4cqi solid transparent;
+}
+.reel-marker::before { left: -5.5cqi; border-left-color: var(--s-gold); }
+.reel-marker::after { right: -5.5cqi; border-right-color: var(--s-gold); }
+
+.result { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 2cqi; padding: 0 5cqi; }
+.result small { font-size: 4.4cqi; letter-spacing: .3em; text-transform: uppercase; color: var(--s-gold); font-weight: 600; }
+.result strong { color: var(--s-gold); font-weight: 800; letter-spacing: -.03em; line-height: 1; text-shadow: 0 0.8cqi 0 color-mix(in oklab, var(--s-hot) 80%, black); }
+
+.stage[data-phase='revealed'] .reel-window { opacity: 0; }
+
+.stage-foot { align-self: start; padding-top: 4cqi; text-align: center; }
+.substitute { margin: 0; display: grid; gap: 1cqi; opacity: .85; }
+.substitute small { font-size: 3.4cqi; letter-spacing: .3em; text-transform: uppercase; color: var(--s-ink); opacity: .7; }
+.substitute span { font-size: 6.5cqi; font-weight: 600; }
+
+.confetti { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* Movimiento: solo si la persona no pidió reducirlo. Sin esto, el estado final igual se ve. */
+@media (prefers-reduced-motion: no-preference) {
+  .stage[data-phase='revealed'] .result strong { animation: pop .7s cubic-bezier(.2, 1.6, .4, 1) both; }
+  .stage[data-phase='revealed'] .result small { animation: rise .5s ease-out both; }
+  .substitute { animation: rise .8s ease-out both; }
+}
+@keyframes pop { from { scale: .4; opacity: 0; } to { scale: 1; opacity: 1; } }
+@keyframes rise { from { translate: 0 3cqi; opacity: 0; } to { translate: 0 0; opacity: inherit; } }
+
+/* Modo video: solo el escenario, al alto de la pantalla. */
+.stage-wrap.video-mode {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #000;
+  align-content: center;
+}
+.video-mode .stage { height: min(100dvh, calc(100vw * 16 / 9)); border-radius: 0; }
+.video-mode .stage-controls { position: fixed; top: 12px; right: 12px; opacity: .55; }
+.video-mode .stage-controls:hover, .video-mode .stage-controls:focus-within { opacity: 1; }
