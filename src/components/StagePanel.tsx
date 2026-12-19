@@ -14,9 +14,8 @@ interface Props {
   logoUrl: string | null
 }
 
-const SPIN_MS = 5500
+const SPIN_MS = 6500
 const REEL_LENGTH = 50
-const SUBSTITUTE_DELAY_MS = 2200
 
 /** Tamaño de fuente (en cqi) para que un @usuario largo entre en el ancho. */
 const fontSizeFor = (text: string, max: number) =>
@@ -27,7 +26,6 @@ const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: r
 export function StagePanel({ draw, names, raffleName, logoUrl }: Props) {
   const winner = draw.winner
   const [phase, setPhase] = useState<Phase>('idle')
-  const [showSubstitute, setShowSubstitute] = useState(false)
   const [videoMode, setVideoMode] = useState(false)
 
   const wrapRef = useRef<HTMLDivElement>(null)
@@ -35,7 +33,6 @@ export function StagePanel({ draw, names, raffleName, logoUrl }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const animationRef = useRef<Animation | null>(null)
   const stopConfettiRef = useRef<(() => void) | null>(null)
-  const timerRef = useRef<number | undefined>(undefined)
 
   const reel = useMemo(
     () => (winner ? buildReel(names, winner.user, REEL_LENGTH) : null),
@@ -47,7 +44,6 @@ export function StagePanel({ draw, names, raffleName, logoUrl }: Props) {
     animationRef.current = null
     stopConfettiRef.current?.()
     stopConfettiRef.current = null
-    window.clearTimeout(timerRef.current)
   }
 
   // Al desmontar se frena todo lo que esté corriendo.
@@ -56,18 +52,13 @@ export function StagePanel({ draw, names, raffleName, logoUrl }: Props) {
   const reveal = () => {
     animationRef.current = null
     setPhase('revealed')
-    if (prefersReducedMotion()) {
-      setShowSubstitute(true)
-      return
-    }
+    if (prefersReducedMotion()) return
     if (canvasRef.current) stopConfettiRef.current = launchConfetti(canvasRef.current)
-    timerRef.current = window.setTimeout(() => setShowSubstitute(true), SUBSTITUTE_DELAY_MS)
   }
 
   const play = () => {
     if (!winner || !reel || phase === 'spinning') return
     clearRunning()
-    setShowSubstitute(false)
 
     const strip = stripRef.current
     if (prefersReducedMotion() || !strip) {
@@ -159,14 +150,7 @@ export function StagePanel({ draw, names, raffleName, logoUrl }: Props) {
             )}
           </div>
 
-          <footer className="stage-foot">
-            {phase === 'revealed' && showSubstitute && draw.substitute && (
-              <p className="substitute">
-                <small>Suplente</small>
-                <span>@{draw.substitute.user}</span>
-              </p>
-            )}
-          </footer>
+          <footer className="stage-foot" />
 
           <canvas className="confetti" ref={canvasRef} aria-hidden="true" />
         </div>
